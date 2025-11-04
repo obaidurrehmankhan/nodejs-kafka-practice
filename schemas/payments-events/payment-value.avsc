@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "com.example.payments",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "correlationId", "type": "string" },
+    { "name": "processedAt", "type": "string" }
+  ]
+}

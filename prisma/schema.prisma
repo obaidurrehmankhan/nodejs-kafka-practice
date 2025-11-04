@@ -1,0 +1,49 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Order {
+  id          String   @id @default(uuid())
+  customerId  String
+  items       Json
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  outboxEntries OrdersOutbox[]
+}
+
+model OrdersOutbox {
+  id          String   @id @default(uuid())
+  aggregateId String
+  type        String
+  payload     Json
+  sentAt      DateTime?
+  createdAt   DateTime @default(now())
+  order       Order?   @relation(fields: [aggregateId], references: [id])
+}
+
+model ProcessedMessage {
+  id        String   @id @default(uuid())
+  messageId String   @unique
+  service   String
+  createdAt DateTime @default(now())
+}
+
+model PaymentState {
+  id        String   @id @default(uuid())
+  orderId   String   @unique
+  status    String
+  updatedAt DateTime @updatedAt
+}
+
+model InventoryState {
+  id        String   @id @default(uuid())
+  orderId   String   @unique
+  status    String
+  updatedAt DateTime @updatedAt
+}

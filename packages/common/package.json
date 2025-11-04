@@ -1,0 +1,27 @@
+{
+  "name": "@node-kafka/common",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "test": "jest",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@kafkajs/confluent-schema-registry": "2.0.1",
+    "ajv": "8.12.0",
+    "axios": "1.6.8",
+    "dotenv": "16.4.5",
+    "kafkajs": "2.2.4",
+    "pino": "8.17.0",
+    "pino-pretty": "10.3.1",
+    "uuid": "9.0.1",
+    "@prisma/client": "5.10.2"
+  },
+  "devDependencies": {
+    "@types/pino": "8.10.3"
+  }
+}

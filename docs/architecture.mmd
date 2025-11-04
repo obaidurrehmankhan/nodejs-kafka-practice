@@ -1,0 +1,15 @@
+```mermaid
+graph LR
+  A[orders-api] -->|OrderCreated| B[outbox-poller]
+  B -->|orders.events| C[Kafka]
+  C -->|orders.events| D[payments-svc]
+  C -->|orders.events| E[inventory-svc]
+  D -->|payments.events| C
+  E -->|inventory.events| C
+  C -->|payments.events| F[orchestrator]
+  C -->|inventory.events| F
+  F -->|orders.state (compacted)| C
+  C -->|orders.state| G[analytics-svc]
+  G -->|/metrics| H[Prometheus]
+  H --> I[Grafana]
+```

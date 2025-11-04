@@ -1,0 +1,43 @@
+{
+  "name": "node-kafka-real-strength",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@8.15.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "docker:up": "docker compose -f docker/compose.yml up -d",
+    "docker:down": "docker compose -f docker/compose.yml down",
+    "docker:reset": "docker compose -f docker/compose.yml down -v",
+    "schemas:register": "ts-node schemas/register.ts",
+    "schemas:register:v1": "ts-node schemas/register-v1.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "8.2.2",
+    "typescript": "5.4.5",
+    "ts-node": "10.9.2",
+    "@types/node": "20.11.30",
+    "jest": "29.7.0",
+    "ts-jest": "29.1.1",
+    "@types/jest": "29.5.11",
+    "supertest": "6.3.4",
+    "@types/supertest": "2.0.16",
+    "eslint": "8.57.0",
+    "@typescript-eslint/eslint-plugin": "6.21.0",
+    "@typescript-eslint/parser": "6.21.0",
+    "prettier": "3.2.5",
+    "prisma": "5.10.2"
+  },
+  "pnpm": {
+    "packageExtensions": {
+      "@kafkajs/confluent-schema-registry@*": {
+        "dependencies": {
+          "avsc": "^5.7.6"
+        }
+      }
+    }
+  }
+}

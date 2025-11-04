@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "OrderState",
+  "namespace": "com.example.orders",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "correlationId", "type": "string" },
+    { "name": "updatedAt", "type": "string" }
+  ]
+}

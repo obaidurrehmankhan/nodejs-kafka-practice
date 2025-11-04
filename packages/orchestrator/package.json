@@ -1,0 +1,17 @@
+{
+  "name": "@node-kafka/orchestrator",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "test": "jest",
+    "lint": "eslint 'src/**/*.{ts,tsx}'"
+  },
+  "dependencies": {
+    "@node-kafka/common": "workspace:*",
+    "@prisma/client": "5.10.2"
+  }
+}

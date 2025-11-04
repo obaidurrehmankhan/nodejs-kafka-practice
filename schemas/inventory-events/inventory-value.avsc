@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "InventoryEvent",
+  "namespace": "com.example.inventory",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "correlationId", "type": "string" },
+    { "name": "processedAt", "type": "string" }
+  ]
+}
