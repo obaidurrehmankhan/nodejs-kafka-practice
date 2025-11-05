@@ -1,0 +1,23 @@
+{
+  "name": "kafka-signup-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "create:topic": "ts-node src/createTopic.ts",
+    "produce": "ts-node src/producer.ts",
+    "email": "ts-node src/consumer-email.ts",
+    "analytics": "ts-node src/consumer-analytics.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
